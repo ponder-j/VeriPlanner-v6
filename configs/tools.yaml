@@ -1,0 +1,146 @@
+# Replace {bin} with the binary from the selected image binding, then append
+# version_args for a probe, or default_args and the route arguments for a run.
+docker:
+  command: [docker, run, --rm, --network, none, --entrypoint, "{bin}", "{image}"]
+
+assets:
+  musl:
+    path: '${VERIPLANNER_MUSL_DIR}'
+    read_only: true
+  string_specs:
+    path: '${VERIPLANNER_STRING_SPECS_DIR}'
+    read_only: true
+  musl_specs:
+    path: '${VERIPLANNER_MUSL_SPECS_DIR}'
+    read_only: true
+
+tools:
+  framac-wp:
+    image: &coq_image inteverifier-coq:20261101-mcp
+    bin: &framac /opt/framac/bin/frama-c
+    version_args: [-version]
+    default_args: [-wp]
+    cpu_slots: 1
+    mem_mb: 2048
+    timeout_s: 120
+    evidence_levels: [rte_safety, bounded_contract, unbounded_contract]
+    memory_models: [wp-typed, wp-bytes-56bit]
+    theories: [acsl, weakest-precondition, integer-arithmetic, arrays]
+    trust_base: [framac-wp-33]
+  coqc:
+    image: *coq_image
+    bin: /usr/bin/coqc
+    version_args: [--version]
+    default_args: []
+    cpu_slots: 1
+    mem_mb: 2048
+    timeout_s: 120
+    evidence_levels: [unbounded_contract]
+    memory_models: [encoded-in-theorem]
+    theories: [calculus-of-inductive-constructions]
+    trust_base: [coqc-8.20.1]
+  coqchk:
+    image: *coq_image
+    bin: /usr/bin/coqchk
+    version_args: [-v]
+    default_args: []
+    cpu_slots: 1
+    mem_mb: 2048
+    timeout_s: 120
+    evidence_levels: [unbounded_contract]
+    memory_models: [encoded-in-theorem]
+    theories: [calculus-of-inductive-constructions, proof-checking]
+    trust_base: [coqchk-8.20.1]
+  cbmc:
+    image: &gappa_image inteverifier-gappa:20261101-bitwuzla
+    bin: /opt/cbmc/usr/bin/cbmc
+    fallback:
+      image: veriruntime/cbmc:local
+      bin: /opt/cbmc/cbmc
+    version_args: [--version]
+    default_args: []
+    cpu_slots: 1
+    mem_mb: 2048
+    timeout_s: 60
+    evidence_levels: [rte_safety, bounded_contract]
+    memory_models: [bmc-flat]
+    theories: [bounded-model-checking, bitvectors, arrays, pointers]
+    trust_base: [cbmc]
+  esbmc-z3:
+    image: *gappa_image
+    bin: &esbmc /opt/esbmc/bin/esbmc
+    fallback: &esbmc_fallback
+      image: veriruntime/esbmc:local
+      bin: /opt/esbmc/release/bin/esbmc
+    version_args: [--version]
+    default_args: [--z3]
+    cpu_slots: 1
+    mem_mb: 2048
+    timeout_s: 60
+    evidence_levels: [rte_safety, bounded_contract]
+    memory_models: [bmc-flat]
+    theories: [bounded-model-checking, bitvectors, arrays, floating-point]
+    trust_base: [esbmc, z3]
+  esbmc-bitwuzla:
+    image: *gappa_image
+    bin: *esbmc
+    fallback: *esbmc_fallback
+    version_args: [--version]
+    default_args: [--bitwuzla]
+    cpu_slots: 1
+    mem_mb: 2048
+    timeout_s: 60
+    evidence_levels: [rte_safety, bounded_contract]
+    memory_models: [bmc-flat]
+    theories: [bounded-model-checking, bitvectors, arrays, floating-point]
+    trust_base: [esbmc, bitwuzla]
+  gappa:
+    image: *gappa_image
+    bin: /usr/bin/gappa
+    version_args: [--version]
+    default_args: [-Bcoq]
+    cpu_slots: 1
+    mem_mb: 1024
+    timeout_s: 60
+    evidence_levels: [unbounded_contract]
+    memory_models: [encoded-in-theorem]
+    theories: [intervals, floating-point, rounding-error]
+    trust_base: [gappa-1.6.0]
+  exhaustive-oracle:
+    image: "sha256:1b441c14e6dba412acf1588055243422572649b732b638f224be3370edc07159"
+    bin: /bin/sh
+    version_args: [-ec, "/usr/bin/gcc -dumpfullversion"]
+    default_args: []
+    cpu_slots: 1
+    mem_mb: 1024
+    timeout_s: 60
+    evidence_levels: [bounded_contract]
+    memory_models: [linux-x86_64-lp64]
+    theories: [finite-domains, ieee-754, mpfr]
+    trust_base: [gcc, gmp, mpfr, exhaustive-oracle]
+  lean4:
+    image: veriplanner-lean4:4.36-kernel-v6
+    bin: /opt/veriplanner-lean/.lake/build/bin/veriplanner-lean-worker
+    version_args: [--version]
+    default_args: []
+    cpu_slots: 1
+    mem_mb: 4096
+    timeout_s: 60
+    evidence_levels: [unbounded_contract]
+    memory_models: [encoded-in-theorem]
+    theories: [real-arithmetic, real-analysis, bitvectors]
+    trust_base: [lean4-kernel]
+    trust_by_mode:
+      bv: [lean4-kernel, lean4-native-lrat, lean4-compiler]
+  coq-interval:
+    image: inteverifier-gappa:20261130-interval
+    bin: /usr/bin/coqc
+    version_args: [--version]
+    default_args: []
+    cpu_slots: 1
+    mem_mb: 2048
+    timeout_s: 90
+    evidence_levels: [unbounded_contract]
+    memory_models: [encoded-in-theorem]
+    theories: [real-arithmetic, interval-analysis]
+    trust_base: [coqchk-8.20.1]

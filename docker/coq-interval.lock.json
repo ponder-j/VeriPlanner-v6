@@ -1,0 +1,154 @@
+{
+  "image_id": "sha256:dff2ab8dcafd6f6fa38309024c83d9c16ad1683d48aa1b4fe24f837418d3a683",
+  "base": "inteverifier-gappa:20261101-bitwuzla",
+  "base_id": "sha256:1b441c14e6dba412acf1588055243422572649b732b638f224be3370edc07159",
+  "tag": "inteverifier-gappa:20261130-interval",
+  "repository": "https://deb.debian.org/debian/",
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "packages": [
+    {
+      "name": "libcoq-bignums",
+      "version": "9.0.0+coq8.20-1+b9",
+      "file": "pool/main/c/coq-bignums/libcoq-bignums_9.0.0+coq8.20-1+b9_amd64.deb",
+      "sha256": "8b865be6cbd941713a621c0b08fa461dd9850374cf28bf28871b40eef1bc90e8"
+    },
+    {
+      "name": "libcoq-coquelicot",
+      "version": "3.4.3-1+b3",
+      "file": "pool/main/c/coquelicot/libcoq-coquelicot_3.4.3-1+b3_amd64.deb",
+      "sha256": "8143cefa49267ac866dffda68efdd3733b72fbcc7b3e91ac8b1a250a6c6e0eb3"
+    },
+    {
+      "name": "libcoq-core-ocaml-dev",
+      "version": "8.20.1+dfsg-1+b1",
+      "file": "pool/main/c/coq/libcoq-core-ocaml-dev_8.20.1+dfsg-1+b1_amd64.deb",
+      "sha256": "b4e4b99984f457c63a188381f889789ded1ec38a5d43bc1da831d76a8e76d4c5"
+    },
+    {
+      "name": "libcoq-elpi",
+      "version": "2.5.0-1.1",
+      "file": "pool/main/c/coq-elpi/libcoq-elpi_2.5.0-1.1_amd64.deb",
+      "sha256": "73e2a350a045d28c13f582689d90880e866d0b3278ad38a8c848e2c5bf5b376d"
+    },
+    {
+      "name": "libcoq-hierarchy-builder",
+      "version": "1.8.1-1+b3",
+      "file": "pool/main/c/coq-hierarchy-builder/libcoq-hierarchy-builder_1.8.1-1+b3_amd64.deb",
+      "sha256": "27487f19047c0df0f3e733c56fa54ede0a7f65877e903593250c917000687da6"
+    },
+    {
+      "name": "libcoq-interval",
+      "version": "4.11.1-1+b9",
+      "file": "pool/main/c/coq-interval/libcoq-interval_4.11.1-1+b9_amd64.deb",
+      "sha256": "29bc4be696a9bed5d6107748b00a287e987a4ac67fd9f6d708d602062d0e7e60"
+    },
+    {
+      "name": "libcoq-mathcomp-ssreflect",
+      "version": "2.3.0-1+b7",
+      "file": "pool/main/s/ssreflect/libcoq-mathcomp-ssreflect_2.3.0-1+b7_amd64.deb",
+      "sha256": "55b93b0d42953a1c558ba544a6c6b26ae5922e3d9f22aac2d1b96765c54074fb"
+    },
+    {
+      "name": "libelpi-ocaml",
+      "version": "2.0.7-1+b1",
+      "file": "pool/main/e/elpi/libelpi-ocaml_2.0.7-1+b1_amd64.deb",
+      "sha256": "596bf8d1f7783b61c881c63fee9f6d5c20b9acff825f4104ae5b78a311df14e9"
+    },
+    {
+      "name": "libelpi-ocaml-dev",
+      "version": "2.0.7-1+b1",
+      "file": "pool/main/e/elpi/libelpi-ocaml-dev_2.0.7-1+b1_amd64.deb",
+      "sha256": "ffa37f426e92d2877409060d54748ab9c918d31328f889d97199d1bcb82ffbb8"
+    },
+    {
+      "name": "libfindlib-ocaml-dev",
+      "version": "1.9.8-1+b1",
+      "file": "pool/main/f/findlib/libfindlib-ocaml-dev_1.9.8-1+b1_amd64.deb",
+      "sha256": "4cd991eddffd16d6cfbd42c82d2fd56fca3cd210049e558916b32d05da643477"
+    },
+    {
+      "name": "libgmp-dev",
+      "version": "2:6.3.0+dfsg-3",
+      "file": "pool/main/g/gmp/libgmp-dev_6.3.0+dfsg-3_amd64.deb",
+      "sha256": "68f392cc03f896ecc3764eb4844d2a898ff016f47dda160465f152f811152b81"
+    },
+    {
+      "name": "libgmp3-dev",
+      "version": "2:6.3.0+dfsg-3",
+      "file": "pool/main/g/gmp/libgmp3-dev_6.3.0+dfsg-3_amd64.deb",
+      "sha256": "aa216052c2159e5bbb170be276afa013989f4a5b443753f4e67ae853ab21de94"
+    },
+    {
+      "name": "libgmpxx4ldbl",
+      "version": "2:6.3.0+dfsg-3",
+      "file": "pool/main/g/gmp/libgmpxx4ldbl_6.3.0+dfsg-3_amd64.deb",
+      "sha256": "344c4cc65d955ac1b0f0a390d8bf5ad288fb1fda9e9f31f86d43ea6098eae603"
+    },
+    {
+      "name": "libmenhir-ocaml-dev",
+      "version": "20240715+ds-1+b2",
+      "file": "pool/main/m/menhir/libmenhir-ocaml-dev_20240715+ds-1+b2_amd64.deb",
+      "sha256": "5289b5236ff083273ffe566715decb94bfd1b367fae507f7f47d7c203271e70e"
+    },
+    {
+      "name": "libmpfr-dev",
+      "version": "4.2.2-1",
+      "file": "pool/main/m/mpfr4/libmpfr-dev_4.2.2-1_amd64.deb",
+      "sha256": "43cbe73a48cce65232ad5d4219a67dfdd0974f45aa88d381ae051d64052b996a"
+    },
+    {
+      "name": "libocaml-compiler-libs-ocaml-dev",
+      "version": "0.17.0-1+b2",
+      "file": "pool/main/j/janest-ocaml-compiler-libs/libocaml-compiler-libs-ocaml-dev_0.17.0-1+b2_amd64.deb",
+      "sha256": "407b4e5ba9dcd45792c3ab71343ac4542e11e36c45db2f70c4755b70f0835094"
+    },
+    {
+      "name": "libppx-derivers-ocaml-dev",
+      "version": "1.2.1-4+b4",
+      "file": "pool/main/p/ppx-derivers/libppx-derivers-ocaml-dev_1.2.1-4+b4_amd64.deb",
+      "sha256": "5c85c7b7d2d4a49e1e57389c57881542cd7be8b502e2b0a2a8f6bd18ec4085bc"
+    },
+    {
+      "name": "libppx-deriving-ocaml",
+      "version": "6.0.3-1+b4",
+      "file": "pool/main/p/ppx-deriving/libppx-deriving-ocaml_6.0.3-1+b4_amd64.deb",
+      "sha256": "368b5387a924784a70e8a62456ab7ad459f9bc726c114a5aa3119a30aa4f0c43"
+    },
+    {
+      "name": "libppx-deriving-ocaml-dev",
+      "version": "6.0.3-1+b4",
+      "file": "pool/main/p/ppx-deriving/libppx-deriving-ocaml-dev_6.0.3-1+b4_amd64.deb",
+      "sha256": "7a58806838a5d65ee60117ea409cd95c71c23baee178ae9a6912141a1882755e"
+    },
+    {
+      "name": "libppxlib-ocaml-dev",
+      "version": "0.35.0-1+b1",
+      "file": "pool/main/p/ppxlib/libppxlib-ocaml-dev_0.35.0-1+b1_amd64.deb",
+      "sha256": "7c8e24b1a02372764efd49eb57a9ff19dcf87b9611cd1f61befc3263b20c7ca8"
+    },
+    {
+      "name": "libre-ocaml-dev",
+      "version": "1.12.0+really1.11.0-1+b2",
+      "file": "pool/main/o/ocaml-re/libre-ocaml-dev_1.12.0+really1.11.0-1+b2_amd64.deb",
+      "sha256": "261c23168c18e805dd333394fc64be114da184f4d5a08960fd4e9733e7eee42f"
+    },
+    {
+      "name": "libsexplib0-ocaml",
+      "version": "0.17.0-1+b2",
+      "file": "pool/main/o/ocaml-sexplib0/libsexplib0-ocaml_0.17.0-1+b2_amd64.deb",
+      "sha256": "2e4733fe48dbebfb7f2f5816c972eb4cfa79de20751c5c0ece9b4d729923132a"
+    },
+    {
+      "name": "libsexplib0-ocaml-dev",
+      "version": "0.17.0-1+b2",
+      "file": "pool/main/o/ocaml-sexplib0/libsexplib0-ocaml-dev_0.17.0-1+b2_amd64.deb",
+      "sha256": "94e6130ed64d326518ce0fcb9a8610725fb43c22f642f79497edc6409268e2f0"
+    },
+    {
+      "name": "libzarith-ocaml-dev",
+      "version": "1.14-1+b2",
+      "file": "pool/main/o/ocaml-zarith/libzarith-ocaml-dev_1.14-1+b2_amd64.deb",
+      "sha256": "94b66071a5c53f3b4c1bf127b9dff8379489a6f73642d2395d13aaed1c00621e"
+    }
+  ]
+}

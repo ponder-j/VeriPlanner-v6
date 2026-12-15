@@ -1,0 +1,47 @@
+ARG LEAN_BUILD_ENV=cached
+FROM ubuntu:24.04 AS project
+RUN apt-get -o Acquire::Retries=3 update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    git curl ca-certificates zstd tar python3 elan make libc6-dev && rm -rf /var/lib/apt/lists/*
+ARG TOOLCHAIN=leanprover/lean4:v4.36.0
+ARG LEAN_SHA256
+RUN --mount=type=bind,source=downloads,target=/downloads \
+    if test -f /downloads/lean.tar.zst; then \
+      echo "$LEAN_SHA256  /downloads/lean.tar.zst" | sha256sum -c - && \
+      mkdir -p /root/.elan/toolchains/leanprover--lean4---v4.36.0 && \
+      tar --zstd -xf /downloads/lean.tar.zst --strip-components=1 -C /root/.elan/toolchains/leanprover--lean4---v4.36.0; \
+    else elan toolchain install "$TOOLCHAIN"; fi && elan default "$TOOLCHAIN" && lean --version
+WORKDIR /opt/veriplanner-lean
+COPY lean4/lean-toolchain lean4/lakefile.toml ./
+ARG MATHLIB_REV=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+RUN --mount=type=bind,source=downloads,target=/downloads \
+    if test -f /downloads/repos.tar; then mkdir -p .lake/packages && tar -xf /downloads/repos.tar -C .lake/packages && \
+      for repo in .lake/packages/*; do git -C "$repo" fsck --no-dangling && git -C "$repo" reset -q --hard HEAD || exit 1; done; \
+    else git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git .lake/packages/mathlib; fi && \
+    MATHLIB_NO_CACHE_ON_UPDATE=1 lake update && test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"
+
+FROM project AS imports
+COPY lean4/VeriPlannerPrelude.lean ./
+RUN sed -n 's/^import \(Mathlib\..*\)/\1/p' VeriPlannerPrelude.lean > /imports
+
+FROM project AS cached
+COPY --from=imports /imports /tmp/prelude-imports
+ARG CACHE_SHA256
+RUN --mount=type=bind,source=mathlib-cache,target=/archives \
+    if test -f /archives/oleans.tar; then \
+      echo "$CACHE_SHA256  /archives/oleans.tar" | sha256sum -c - && \
+      mkdir -p /root/.cache/mathlib && tar -xf /archives/oleans.tar -C /root/.cache/mathlib; \
+    fi && lake exe cache get $(cat /tmp/prelude-imports)
+
+FROM ${LEAN_BUILD_ENV} AS runtime
+ENV PATH="/root/.elan/toolchains/leanprover--lean4---v4.36.0/bin:${PATH}"
+COPY lean4/VeriPlannerPrelude.lean lean4/Worker.lean lean4/smoke.py ./
+RUN --network=none lake build VeriPlannerPrelude veriplanner-lean-worker && \
+    test -s .lake/build/lib/lean/VeriPlannerPrelude.olean && \
+    lake env printenv LEAN_PATH > /opt/veriplanner-lean/lean-path && \
+    chmod 711 /root && \
+    find .lake -type f \( -name '*.olean*' -o -name '*.ir' \) ! -perm -o=r -exec chmod o+r {} +
+RUN --network=none find .lake -type f -name '*.ir.*' ! -perm -o=r -exec chmod o+r {} +
+USER 10001:10001
+ENV HOME=/tmp
+RUN --network=none python3 smoke.py
+CMD ["/opt/veriplanner-lean/.lake/build/bin/veriplanner-lean-worker"]

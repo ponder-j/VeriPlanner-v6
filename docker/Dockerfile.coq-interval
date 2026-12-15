@@ -1,0 +1,8 @@
+ARG BASE=inteverifier-gappa:20261101-bitwuzla
+FROM ${BASE}
+USER root
+COPY packages/ /tmp/veriplanner-coq-packages/
+RUN dpkg --unpack /tmp/veriplanner-coq-packages/*.deb \
+    && dpkg --configure --pending \
+    && rm -rf /tmp/veriplanner-coq-packages
+USER 10001:10001

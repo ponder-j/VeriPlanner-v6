@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veriplanner"
+version = "6.0.0.dev0"
+description = "Plan, schedule and independently replay compositional C/ACSL proofs"
+requires-python = ">=3.12"
+dependencies = ["PyYAML>=6", "libclang>=18", "pycparser>=3", "z3-solver>=4.12"]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.115", "uvicorn>=0.30"]
+test = ["pytest>=8", "httpx2>=2.16,<3"]
+
+[project.scripts]
+veriplanner = "veriplanner.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["veriplanner", "veriplanner.*"]
+
+[tool.setuptools.package-data]
+"veriplanner.decomp" = ["oracle/*.h"]
+"veriplanner.web" = ["static/*.html", "static/*.js", "static/*.css", "static/*.svg"]
+
+[tool.setuptools.data-files]
+"share/veriplanner/configs" = ["configs/tools.yaml"]
+"share/veriplanner/docker" = ["docker/lean4-mathlib.lock.json", "docker/coq-interval.lock.json", "docker/native.lock.json"]
+"share/veriplanner/proofs" = ["proofs/FloatExpAssembly.v", "proofs/Frontier.v"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: integration checks using local prover images"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

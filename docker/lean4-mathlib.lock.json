@@ -1,0 +1,14 @@
+{
+  "tag": "veriplanner-lean4:4.36-kernel-v6",
+  "base": "ubuntu:24.04",
+  "base_id": "sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "linux_x86_64_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "prelude_cache_tar_sha256": "87d81289508264d1a62381796ee84a68b59f0832ad303c7d9e0a534ecf5aed64",
+  "image_id": "sha256:826517afdef98cde0bdad34c614b3348ef644660f322a12f8397196f41ba5d55",
+  "previous_worker": {
+    "tag": "inteverifier-lean4:20261211-mathlib",
+    "image_id": "sha256:27db96bea5f4cffdc893b409793f1bc120ce091c770334a5c6294c8491796f7b"
+  }
+}

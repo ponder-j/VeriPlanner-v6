@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>VeriPlanner · 验证工作台</title>
+    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/workbench.css" />
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="VeriPlanner 首页">
+          <svg viewBox="0 0 38 36" width="36" height="36" aria-hidden="true">
+            <path
+              d="M5 8 18 29 33 5M5 8h14l7 8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.6"
+              stroke-linejoin="round"
+            />
+            <circle cx="5" cy="8" r="4.3" fill="currentColor" />
+            <circle cx="18" cy="29" r="4.4" fill="currentColor" />
+            <circle cx="33" cy="5" r="4.1" fill="currentColor" />
+            <circle cx="19" cy="8" r="3.5" fill="#78b99c" /></svg
+          >VeriPlanner<small>v6</small>
+        </a>
+        <nav aria-label="主导航">
+          <button class="nav active" id="home"><i data-i="workspace"></i>验证工作台</button>
+          <button class="nav" id="history"><i data-i="history"></i>运行记录</button>
+
+        </nav>
+        <div class="service">
+          <span id="health">连接中</span
+          ><button id="help" title="使用说明" aria-label="使用说明"><i data-i="help"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="toolbar">
+        <div class="group">
+          <button id="pick" title="导入源代码">
+            <span class="cmark">C</span><span id="filename">未导入文件</span>
+          </button>
+          <span class="divider"></span>
+          <button class="plain" id="upload" title="可同时选择 C 与 .hints.json">
+            <i data-i="upload"></i>导入
+          </button>
+          <input hidden id="file" type="file" accept=".c,.i,.txt,.json" multiple />
+          <button class="plain" id="create"><i data-i="file"></i>粘贴导入</button>
+        </div>
+        <div class="group config">
+          <label class="control"
+            ><i data-i="layers"></i
+            ><select id="scheduler" aria-label="调度策略"></select
+            ><i data-i="down"></i
+          ></label>
+          <label class="control" title="搜索时限 1 到 60 秒"
+            ><i data-i="clock"></i
+            ><input
+              id="seconds"
+              type="number"
+              min="1"
+              max="60"
+              step="0.1"
+              value="30"
+              required
+              aria-label="搜索时限（秒）"
+            />秒</label
+          >
+          <button class="outlined" id="settings" aria-label="验证配置" title="验证配置">
+            <i data-i="sliders"></i>配置
+          </button>
+          <button class="primary" id="run"><i data-i="play"></i>开始验证</button>
+        </div>
+      </div>
+      <div class="alert" id="alert" role="alert" hidden></div>
+      <div class="desk">
+        <section class="sheet source">
+          <div class="panehead">
+            <h2><i data-i="code"></i>源代码 <span class="lock">只读</span></h2>
+            <div class="group mini">
+              <button class="text" id="toggleHints" aria-pressed="true" aria-controls="code">
+                隐藏提示
+              </button>
+              <span class="divider"></span>
+              <button class="icon" aria-label="复制原始源码" title="复制原始源码" id="copy">
+                <i data-i="copy"></i>
+              </button>
+              <button class="icon" id="restore" aria-label="还原提示与配置" title="还原提示与配置">
+                <i data-i="undo"></i>
+              </button>
+            </div>
+          </div>
+          <div id="editor">
+            <div id="code" tabindex="0" role="region" aria-label="只读 C 源代码与候选提示"></div>
+          </div>
+          <div class="editorfoot">
+            <label
+              >入口函数<input
+                type="text"
+                spellcheck="false"
+                id="fn"
+                placeholder="自动识别"
+                maxlength="128"
+            /></label>
+            <span id="cursor"></span>
+          </div>
+          <div class="panehead hintshead">
+            <h2><i data-i="braces"></i>辅助命题 <span id="hintCount"></span></h2>
+            <div class="group mini">
+              <button class="text" id="importHints" title="导入提示 JSON">
+                <i data-i="upload"></i>导入<span class="format">JSON</span>
+              </button>
+              <input hidden type="file" id="loadHints" accept=".json" />
+              <button class="text" id="downloadHints" title="导出提示 JSON">
+                <i data-i="download"></i>导出<span class="format">JSON</span>
+              </button>
+              <button class="text" id="edit"><i data-i="edit"></i>编辑</button>
+            </div>
+          </div>
+          <div id="hints"></div>
+          <button class="foottools" id="tools" title="配置证明器">
+            <i data-i="chip"></i><span id="toolList"></span><i data-i="right"></i>
+          </button>
+        </section>
+
+        <section class="sheet results">
+          <div class="panehead resulthead">
+            <div class="tabs" role="tablist" aria-label="验证信息">
+              <button role="tab" aria-selected="true" data-tab="graph">
+                <i data-i="network"></i>证明超图
+              </button>
+              <button role="tab" aria-selected="false" data-tab="choices">
+                <i data-i="branch"></i>选择依据
+              </button>
+              <button role="tab" aria-selected="false" data-tab="schedule">
+                <i data-i="bars"></i>调度时间线
+              </button>
+              <button role="tab" aria-selected="false" data-tab="summary">
+                <i data-i="shield"></i>结果与审计
+              </button>
+            </div>
+            <button class="icon" id="expand" aria-label="切换专注模式" title="切换专注模式">
+              <i data-i="expand"></i>
+            </button>
+          </div>
+          <div class="runline" id="runline" aria-live="polite"></div>
+          <div role="tabpanel" id="graph" class="graphpane">
+            <div id="canvas">
+              <div class="graphnav">
+                <div class="switch">
+                  <button id="map" aria-pressed="true" title="根据实际计划自动布局所有目标与路线">
+                    自动全图
+                  </button>
+                  <button id="compact" aria-pressed="false">简图</button>
+                  <button id="list" aria-pressed="false">列表</button>
+                </div>
+                <div class="zoom">
+                  <button id="minus" title="缩小" aria-label="缩小"><i data-i="minus"></i></button
+                  ><button id="fit" title="适应画布">100%</button
+                  ><button id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+                </div>
+              </div>
+              <div id="plot"></div>
+              <div id="legend"></div>
+            </div>
+            <div id="inspect"></div>
+          </div>
+          <div role="tabpanel" id="choices" class="detailpane" hidden></div>
+          <div role="tabpanel" id="schedule" class="detailpane" hidden></div>
+          <div role="tabpanel" id="summary" class="detailpane" hidden></div>
+        </section>
+      </div>
+      <footer>
+        <span id="status">单文件验证</span
+        ><span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 开始验证</span>
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="title">
+      <div class="panehead">
+        <h2 id="title"></h2>
+        <button class="icon" aria-label="关闭" id="close"><i data-i="x"></i></button>
+      </div>
+      <div id="body"></div>
+      <div id="actions"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
